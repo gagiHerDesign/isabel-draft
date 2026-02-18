@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition & Urban Wellness | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">Isabel</a>
+
+        <ul class="nav-menu">
+            <li><a href="#links-section">Research & Project</a></li>
+            <li><a href="#about-section">About</a></li>
+            <li><a href="#grid-menu-section">Journal</a></li>
+            <li><a href="#contact-section">Contact</a></li>
+        </ul>
+
+        <div class="nav-spacer"></div>
+    </div>
+</nav>
+
+   <section class="map-section">
+    <div class="canvas-container">
+        <img src="img/map.png" class="bg-map" alt="Campus Map Illustration">
+
+        <div class="map-header-text">
+            <h1 class="main-display-title">Living in wellness</h1>
+            <p class="sub-display-title">Isabel's website</p>
+        </div>
+        
+        <div class="asset-wrapper walkingMan">
+            <div class="hint-icon icon-left"><i class="fas fa-search"></i></div>
+            <img src="img/walkingMan.png" class="asset-img" alt="Group walking">
+            <div class="hover-card card-right">
+                <h3>City Walk</h3>
+                <p>Projects focused on urban walkability and sustainable streetscape design.</p>
+                <a class="hover-btn" href="#display-area" onclick="switchCategory('Projects')">View more projects</a>
+            </div>
+        </div>
+
+        <div class="asset-wrapper picnicSpot">
+            <img src="img/picnic.png" class="asset-img" alt="Group having a picnic">
+            <div class="hint-icon icon-right"><i class="fas fa-search"></i></div>
+            <div class="hover-card card-left">
+                <h3>Eat Well</h3>
+                <p>Exploring dining environments, nutritional health, and intervention concepts.</p>
+                <a class="hover-btn" href="#display-area" onclick="switchCategory('Projects')">View more projects</a>
+            </div>
+        </div>
+
+        <img src="img/boat.png" class="asset sailboat" alt="Orange boat">
+
+        <div class="asset-wrapper studentIcon">
+            <img src="img/student.png" class="asset-img" alt="Student with magnifying glass">
+            <div class="hint-icon icon-right"><i class="fas fa-search"></i></div>
+            <div class="hover-card card-left">
+                <h3>Research</h3>
+                <p>A collection of research themes, methodologies, and academic findings.</p>
+                <a class="hover-btn" href="#display-area" onclick="switchCategory('Research')">View more projects</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <marquee behavior="scroll" direction="left">Explore my work in nutrition and urban wellness.</marquee>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="intro-wrapper">
+                <div class="image-area animate-item delay-0">
+                    <img src="img/author.png" alt="Professional Portrait" class="profile-img">
+                </div>
+                <div class="text-area">
+                    <div class="animate-item delay-1">
+                        <h1 class="main-title">Fueling Your Body: The Role of Nutrition in Overall Health</h1>
+                        <p class="subtitle">Saint Mary's Health Network | Registered Dietitian Candidate</p>
+                    </div>
+                    <div class="bio-text animate-item delay-2">
+                        <p>I'm a passionate advocate for holistic health and urban wellness, currently pursuing my journey to become a Registered Dietitian. My academic foundation at Tufts University has deepened my understanding of how nutrition science intersects with public health policy and urban planning.</p>
+                        <p>My research focuses on the built environment's impact on food access and nutritional outcomes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="timeline-main-title animate-item">Nutrition Working Timeline</h2>
+            
+            <div class="timeline-container">
+                <div class="center-line"></div>
+
+                <div class="timeline-row row-left timeline-trigger">
+                    <div class="outer-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="dashed-connector"></div>
+                    <div class="center-dot"></div>
+                    <div class="content-box">
+                        <span class="step-label">STEP 1</span>
+                        <h3>Academic Foundation</h3>
+                        <p>Completed intensive studies at Tufts University, focusing on the intersection of nutrition science and public policy.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row row-right timeline-trigger">
+                    <div class="outer-icon"><i class="fas fa-city"></i></div>
+                    <div class="dashed-connector"></div>
+                    <div class="center-dot"></div>
+                    <div class="content-box">
+                        <span class="step-label">STEP 2</span>
+                        <h3>Urban Health Research</h3>
+                        <p>Analyzed the built environment's role in food access, specifically targeting urban "food deserts" and community planning.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row row-left timeline-trigger">
+                    <div class="outer-icon"><i class="fas fa-apple-whole"></i></div>
+                    <div class="dashed-connector"></div>
+                    <div class="center-dot"></div>
+                    <div class="content-box">
+                        <span class="step-label">STEP 3</span>
+                        <h3>Community Outreach</h3>
+                        <p>Coordinated with local farmers markets to bring fresh, evidence-based nutritional education to the public.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-row row-right timeline-trigger">
+                    <div class="outer-icon"><i class="fas fa-hospital-user"></i></div>
+                    <div class="dashed-connector"></div>
+                    <div class="center-dot"></div>
+                    <div class="content-box">
+                        <span class="step-label">STEP 4</span>
+                        <h3>Clinical Practice</h3>
+                        <p>Currently training as a Registered Dietitian Candidate within the Saint Mary's Health Network.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+<section class="links-section">
+    <div class="container">
+        <div class="links-grid">
+            <div class="link-item" onclick="switchCategory('Projects')">
+                <div class="nav-circle"><span class="nav-text">Projects</span></div>
+            </div>
+            <div class="link-item" onclick="switchCategory('Research')">
+                <div class="nav-circle"><span class="nav-text">Research</span></div>
+            </div>
+            <div class="link-item" onclick="switchCategory('News')">
+                <div class="nav-circle"><span class="nav-text">News</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="display-area" class="display-section">
+    <div class="container display-container">
+        
+        <div class="content-wrapper">
+            <div class="hanging-board-container">
+                <img src="img/board.png" alt="Board" class="board-img">
+                <h2 id="current-category" class="board-title">Projects</h2>
+            </div>
+
+            <div id="category-items" class="items-list">
+                </div>
+        </div>
+    </div>
+</section>
+
+<section class="grid-menu-section">
+    <div class="container">
+    <div class="grid-container">
+        <div class="grid-item grid-photo vertical-text">
+            <img src="img/personEat.jpg" alt="Healthy Eating">
+            <div class="photo-overlay">
+                
+            </div>
+        </div>
+
+        <div class="grid-item color-tile dark-green">
+            <div class="tile-content">
+                <i class="fas fa-stethoscope"></i>
+                <span>Health Consultation</span>
+            </div>
+        </div>
+
+        <div class="grid-item info-tile white">
+            <div class="info-content">
+                <span class="tag">NEWS</span>
+                <p class="date">2026/02/19</p>
+                <h4>Latest Urban Greening Project Announcement</h4>
+                <a href="#" class="more-link">READ MORE ></a>
+            </div>
+        </div>
+
+        <div class="grid-item color-tile mid-green">
+            <div class="tile-content">
+                <i class="fas fa-heartbeat"></i>
+                <span>Vital Signs Monitoring</span>
+            </div>
+        </div>
+
+        <div class="grid-item color-tile light-green">
+            <div class="tile-content">
+                <i class="fas fa-microscope"></i>
+                <span>Evidence-based Advice</span>
+            </div>
+        </div>
+
+        <div class="grid-item grid-photo">
+            <img src="img/outdoorExercise.jpg" alt="Active Senior">
+        </div>
+
+        <div class="grid-item color-tile yellow">
+            <div class="tile-content">
+                <i class="fas fa-walking"></i>
+                <span>Community Walking Group</span>
+            </div>
+        </div>
+
+        <div class="grid-item grid-photo">
+             <img src="img/yoga.jpg" alt="Yoga Session">
+        </div>
+
+        <div class="grid-item color-tile mid-green">
+            <div class="tile-content">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Service Location Map</span>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-header animate-item">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have a question or looking to collaborate? I'd love to hear from you!</p>
+        </div>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info animate-item delay-1">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-text">
+                        <span>Email Me</span>
+                        <p>isabel@wellness.edu</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                    <div class="info-text">
+                        <span>Location</span>
+                        <p>Boston, MA | Remote</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="info-text">
+                        <span>Connect</span>
+                        <p>linkedin.com/in/isabel-wellness</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container animate-item delay-2">
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Holistic Health & Urban Wellness Portfolio</p>
+    </footer>
+
+    <script>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // This adds the 'visible' class to trigger CSS animations
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        // Target general animations (About section)
+        document.querySelectorAll('.animate-item').forEach(el => observer.observe(el));
+        
+        // Target timeline rows explicitly
+        document.querySelectorAll('.timeline-trigger').forEach(el => observer.observe(el));
+
+        const fakeData = {
+    'Projects': [
+        { title: 'Urban Greening', icon: '🌳', content: 'Implementing vertical gardens and sustainable parks in downtown Boston to improve air quality.' },
+        { title: 'Smart Infra', icon: '🏙️', content: 'Integrating IoT sensors to monitor energy consumption across city-owned architectural landmarks.' },
+        { title: 'Housing Study', icon: '🏠', content: 'A deep dive into affordable housing solutions using modular design and recycled materials.' }
+    ],
+    'Research': [
+        { title: 'Health & Env', icon: '🔬', content: 'Analyzing the correlation between high-density urban planning and resident mental health outcomes.' },
+        { title: 'Carbon Neutral', icon: '🌿', content: 'Developing a roadmap for Net-Zero residential buildings in the New England climate zone.' },
+        { title: 'Historical Tech', icon: '📜', content: 'Using 3D scanning to preserve architectural history while upgrading building energy efficiency.' }
+    ],
+    'News': [
+        { title: 'Keynote Speech', icon: '📢', content: 'Honored to present our findings at the 2026 International Sustainable Urbanism Forum.' },
+        { title: 'New Publication', icon: '📰', content: 'Our latest research paper was accepted by the Journal of Urban Ecology and Architecture.' },
+        { title: 'Exhibition', icon: '🎨', content: 'Visit our "Future Cities" interactive display at the Downtown Design Museum through March.' }
+    ]
+};
+
+function switchCategory(category) {
+    document.getElementById('current-category').innerText = category;
+    
+    const listContainer = document.getElementById('category-items');
+    listContainer.innerHTML = ''; 
+    
+    fakeData[category].forEach(item => {
+        // 更新 HTML 結構：包含 item-info, item-text 和 item-content
+        const itemHtml = `
+            <div class="data-item">
+                <div class="item-icon">${item.icon}</div>
+                <div class="item-info">
+                    <h4 class="item-text">${item.title}</h4>
+                    <p class="item-content">${item.content}</p>
+                </div>
+            </div>
+        `;
+        listContainer.innerHTML += itemHtml;
+    });
+}
+
+// 頁面加載時預設顯示 Projects
+window.onload = () => switchCategory('Projects');
+    </script>
+
+</body>
+</html>

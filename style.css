@@ -1,0 +1,1005 @@
+/* ==========================================================================
+   1. Universal Styles (全局樣式)
+   ========================================================================== */
+body { 
+    margin: 0; 
+    padding: 0; 
+    padding-top: 50px;
+    font-family: 'Helvetica Neue', Arial, sans-serif; 
+    color: #333; 
+    background: #fff; 
+    line-height: 1.6; 
+}
+
+.container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+/* --- 全域設定：讓滑動更平滑 --- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* 避免標題被固定的導航欄遮住 */
+}
+
+/* --- 導航欄主體 --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.85); /* 半透明背景 */
+    backdrop-filter: blur(10px); /* 磨砂玻璃效果 */
+    z-index: 9999; /* 確保在所有元件之上 */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Logo 樣式 --- */
+.nav-logo {
+    font-family: 'Playfair Display', serif; /* 特殊字體 */
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1b4332; /* 使用你的品牌深綠色 */
+    text-decoration: none;
+    letter-spacing: -1px;
+    flex: 1; /* 佔用左側空間 */
+}
+
+/* --- 選單樣式 --- */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    flex: 2; /* 佔用更多空間以確保置中感 */
+    justify-content: center;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Hover 效果：底線滑出 */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #1b4332;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #1b4332;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.nav-spacer {
+    flex: 1; /* 右側佔位，與 logo 對等以實現選單正置中 */
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none; /* 手機版通常會收合成漢堡選單，這裡先隱藏以維持簡潔 */
+    }
+    .nav-container {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   2. Map & Marquee (地圖與跑馬燈)
+   ========================================================================== */
+.map-section { text-align: center; padding: 20px 0; }
+.canvas-container { position: relative; width: 100%; margin: 0 auto; }
+.bg-map { width: 100%; display: block; }
+.asset { position: absolute; transform: translate(-50%, -50%); }
+
+/* --- 地圖上的大標題與小標題 --- */
+.map-header-text {
+    position: absolute;
+    /* 根據 Picnic (48.5%, 62%) 的位置，將標題定在它的左上方 */
+    top: 40%; 
+    left: 20%;
+    transform: translate(-50%, -50%);
+    text-align: left;
+    z-index: 1; /* 確保在背景地圖之上，但在交互元件之下 */
+    pointer-events: none; /* 讓滑鼠可以穿過文字點擊下方的地圖 */
+}
+
+.main-display-title {
+    /* Responsive font: min 1.6rem, scales with viewport, max 3.5rem */
+    font-size: clamp(1.6rem, 3.8vw, 3.5rem);
+    font-weight: 900;
+    color: #1b4332;
+    margin: 0;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+    word-break: keep-all;
+}
+
+.sub-display-title {
+    /* Smaller label that also scales smoothly */
+    font-size: clamp(0.9rem, 1.2vw + 0.6rem, 1.2rem);
+    font-weight: 600;
+    color: #44763e;
+    margin: 5px 0 0 5px;
+    letter-spacing: 0.5px;
+}
+
+/* 響應式調整：在小螢幕上縮小標題 */
+@media (max-width: 768px) {
+    .map-header-text {
+        top: 40%;
+        left: 45%;
+        width: 80%;
+        text-align: left;
+    }
+    .main-display-title {
+        font-size: 2rem;
+    }
+    .sub-display-title {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- Interactive map assets (hover ring + info card) --- */
+.asset-wrapper{
+    position:absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+}
+.asset-img{
+    width: 100%;
+    display: block;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* white ring shadow on hover */
+.asset-wrapper::after{
+    content:'';
+    position:absolute;
+    inset: -6px;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+.asset-wrapper:hover::after{ opacity: 1; }
+.asset-wrapper:hover .asset-img{ 
+    filter: drop-shadow(10px 10px 1px rgb(124, 124, 124));
+    transform: scale(1.01); 
+}
+
+/* hover info card */
+.hover-card{
+    position:absolute;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    opacity: 0;
+    pointer-events: none;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 2rem;
+    width: 60vw;
+    max-width: 340px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    transition: all 0.25s ease;
+    z-index: 3;
+    text-align: left;
+}
+.asset-wrapper:hover .hover-card{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+}
+.hover-card h3{
+    margin: 0 0 6px 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1b4332;
+}
+.hover-card p{
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+}
+.hover-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    background-color: #1b4332;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+.hover-btn:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(27, 67, 50, 0.25);
+}
+
+.card-right{ left: calc(100% + 14px); }
+.card-left{
+    right: calc(100% + 14px);
+    transform: translateY(-50%) translateX(-10px);
+}
+.asset-wrapper:hover .card-left{ transform: translateY(-50%) translateX(0); }
+
+/* positions (match original assets) */
+.walkingMan { width: 16%; top: 13.5%; left: 40.5%; }
+.picnicSpot { width: 31%; top: 48.5%; left: 62%; }
+.studentIcon { width: 10%; bottom: 5%; left: 78.5%; }
+
+/* small screens: keep the card from going off-canvas */
+@media (max-width: 768px){
+    .hover-card{ width: 180px; }
+    .card-right{ left: 50%; top: calc(100% + 14px); transform: translateX(-50%) translateY(0); }
+    .card-left{ right: auto; left: 50%; top: calc(100% + 14px); transform: translateX(-50%) translateY(0); }
+    .asset-wrapper:hover .hover-card{ transform: translateX(-50%) translateY(0); }
+}
+
+.walking { width: 16%; top: 13.5%; left: 40.5%; }
+.picnic { width: 31%; top: 48.5%; left: 62%; }
+.sailboat {
+    width: 5%;
+    top: 32%;
+    right: 5.5%;
+    position: absolute;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    animation: sail-sway 6s ease-in-out infinite;
+}
+
+@keyframes sail-sway {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    20%  { transform: translate(-6px, -4px) rotate(-2deg); }
+    40%  { transform: translate(0px, -8px) rotate(0deg); }
+    60%  { transform: translate(6px, 4px) rotate(2deg); }
+    80%  { transform: translate(0px, 6px) rotate(0deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+.graduate { width: 10%; bottom: 5%; left: 78.5%; }
+
+/* --- Hint Icon 基礎樣式 --- */
+.hint-icon {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background-color: #1b4332; /* 初始綠色背景 */
+    color: #ffffff;            /* 初始白色圖示 */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+    z-index: 5;
+    border: 2px solid transparent; /* 預留邊框位置 */
+    transition: all 0.3s ease;
+    
+    /* 進入頁面時的提示動畫 */
+    animation: hint-pulse 2s infinite;
+}
+
+/* --- 定位設定 --- */
+.icon-left {
+    left: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.icon-right {
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* --- Hover 特效：背景變白、邊框變綠、Icon 變綠 --- */
+.asset-wrapper:hover .hint-icon {
+    background-color: #ffffff;   /* 變白色背景 */
+    border-color: #1b4332;       /* 變綠色邊框 */
+    color: #1b4332;              /* Icon 變綠色線條 */
+    animation: none;             /* Hover 時停止脈衝動畫 */
+    transform: translateY(-50%) scale(1.1); /* 稍微放大 */
+}
+
+/* --- 提示點擊的脈衝動畫 --- */
+@keyframes hint-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(27, 67, 50, 0.7);
+        transform: translateY(-50%) scale(1);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(27, 67, 50, 0);
+        transform: translateY(-50%) scale(1.1);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(27, 67, 50, 0);
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+/* 確保 mobile 端也能正確顯示 */
+@media (max-width: 768px) {
+    .hint-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+}
+
+marquee { 
+    color: #acacac; 
+    font-size: 5rem; 
+    font-weight: bold; 
+    padding: 10px 0; 
+    background-color: #fcfcfc;
+}
+
+/* ==========================================================================
+   3. About Section (關於我 - 網格背景)
+   ========================================================================== */
+.about-section {
+    padding: 80px 0;
+    overflow: hidden;
+    position: relative;
+    background-color: #ffffff;
+    background-image: 
+        linear-gradient(#f2f2f2 1px, transparent 1px),
+        linear-gradient(90deg, #f2f2f2 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.about-section::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #f9fbf9);
+    pointer-events: none;
+}
+
+.intro-wrapper {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+}
+
+.image-area { flex: 0 0 350px; }
+.profile-img { 
+    width: 100%; 
+    border-radius: 4px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+
+.main-title { font-size: 1.8rem; margin: 0; color: #1a1a1a; }
+.subtitle { 
+    color: #1b4332; 
+    font-weight: bold; 
+    border-bottom: 2px solid #1b4332; 
+    margin-bottom: 20px; 
+    display: inline-block; 
+}
+
+/* ==========================================================================
+   4. Timeline Section (時間軸 - 順序動畫)
+   ========================================================================== */
+.timeline-section { padding: 80px 0; background-color: #f9fbf9; overflow: hidden; }
+.timeline-main-title { text-align: center; color: #1b4332; margin-bottom: 80px; font-size: 2.2rem; font-weight: 700; }
+.timeline-container { position: relative; max-width: 900px; margin: 0 auto; }
+.center-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background-color: #1b4332; transform: translateX(-50%); z-index: 1; }
+
+.timeline-row { position: relative; width: 50%; margin-bottom: 80px; min-height: 100px; }
+.row-left { left: 0; text-align: right; padding-right: 40px; box-sizing: border-box; }
+.row-right { left: 50%; text-align: left; padding-left: 40px; box-sizing: border-box; }
+
+/* 時間軸元件動畫初始狀態 */
+.center-dot {
+    position: absolute; top: 21px; width: 10px; height: 10px;
+    background-color: #1b4332; border-radius: 50%; z-index: 3;
+    transform: scale(0); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.row-left .center-dot { right: -5px; }
+.row-right .center-dot { left: -5px; }
+
+.dashed-connector {
+    position: absolute; top: 25px; height: 1px; border-top: 2px dashed #1b4332; z-index: 0;
+    transform: scaleX(0); transition: transform 0.5s ease-out;
+}
+.row-left .dashed-connector { right: 0; left: 0; margin-left: 50px; transform-origin: right center; }
+.row-right .dashed-connector { left: 0; right: 0; margin-right: 50px; transform-origin: left center; }
+
+.outer-icon {
+    position: absolute; top: 0; width: 50px; height: 50px;
+    background-color: #1b4332; color: #fff; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.2rem; z-index: 2; box-shadow: 0 4px 10px rgba(27, 67, 50, 0.3);
+    transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.row-left .outer-icon { left: 0; }
+.row-right .outer-icon { right: 0; }
+
+.content-box {
+    position: relative; z-index: 2; opacity: 0;
+    transform: translateY(20px); transition: all 0.6s ease-out;
+}
+
+/* 觸發動畫時的狀態 */
+.timeline-trigger.visible .center-dot { transform: scale(1); transition-delay: 0s; }
+.timeline-trigger.visible .dashed-connector { transform: scaleX(1); transition-delay: 0.1s; }
+.timeline-trigger.visible .outer-icon { transform: scale(1); transition-delay: 0.5s; }
+.timeline-trigger.visible .content-box { opacity: 1; transform: translateY(0); transition-delay: 0.7s; }
+
+.step-label { display: block; font-size: 0.8rem; font-weight: bold; color: #1b4332; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+.content-box h3 { margin: 0 0 10px 0; font-size: 1.4rem; color: #1b4332; }
+.content-box p { margin: 0; color: #555; font-size: 0.95rem; }
+
+/* ==========================================================================
+   5. Links/Resource Section (加入點擊提示特效)
+   ========================================================================== */
+.links-section {
+    padding: 80px 0 30px 0;
+    position: relative;
+    background-color: #ffffff;
+    background-image: 
+        linear-gradient(#f5f5f5 1px, transparent 1px),
+        linear-gradient(90deg, #f5f5f5 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.links-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.link-item { 
+    text-decoration: none; 
+    color: inherit; 
+    cursor: pointer; 
+    position: relative; /* 為了讓脈衝定位 */
+}
+
+.nav-circle {
+    width: 220px; height: 220px;
+    border: 1px solid #333; 
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    background-color: transparent;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    z-index: 2;
+}
+
+/* --- 新增：呼吸脈衝提示特效 --- */
+.nav-circle::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #1b4332; /* 使用你的品牌深綠色 */
+    opacity: 0;
+    z-index: -1;
+    /* 呼吸動畫：持續循環 */
+    animation: click-pulse 2s infinite;
+}
+
+.nav-text { 
+    font-size: 1.8rem; 
+    font-weight: 800; 
+    color: #000; 
+    transition: all 0.4s ease; 
+}
+
+/* --- 懸停效果增強 --- */
+.link-item:hover .nav-circle {
+    background-color: #1b4332;
+    border-color: #1b4332;
+    transform: scale(1.05) translateY(-5px); /* 向上微浮 */
+    box-shadow: 0 15px 30px rgba(27, 67, 50, 0.3);
+}
+
+/* 懸停時讓脈衝暫停或消失，專注於填充色 */
+.link-item:hover .nav-circle::before {
+    animation: none;
+    opacity: 0;
+}
+
+.link-item:hover .nav-text { 
+    color: #ffffff; 
+    letter-spacing: 2px; /* 文字稍微張開，增加高級感 */
+}
+
+/* --- 點擊瞬間的震盪感 --- */
+.link-item:active .nav-circle {
+    transform: scale(0.95); /* 點下去有縮小的反饋感 */
+    transition: 0.1s;
+}
+
+/* ==========================================================================
+   動畫關鍵影格 (Keyframes)
+   ========================================================================== */
+@keyframes click-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    70% {
+        transform: scale(1.3); /* 向外擴散 */
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   6. Display Section (展示區域 - 白色虛線框 + 背景合成)
+   ========================================================================== */
+.display-section {
+    padding: 30px 0 100px 0; /* 頂部間距縮小 */
+    min-height: 800px;
+    position: relative;
+    background: url('img/tableBg.png'); /* 請確保路徑正確 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+}
+
+.display-container {
+    display: flex;
+    justify-content: flex-end; /* 內容靠右，避開背景左側裝飾 */
+}
+
+.content-wrapper {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hanging-board-container {
+    position: relative;
+    width: 40vw;
+    max-width: 1200px;
+    margin-bottom: 40px;
+}
+
+.board-img { width: 100%; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+
+.board-title {
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1b4332;
+    margin: 0;
+}
+
+.items-list {
+    width: 40vw;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 白色虛線框樣式 */
+.data-item {
+    background-color: rgba(255, 255, 255, 0.1); /* 極透明背景 */
+    border: 2px dashed hsl(0, 0%, 78%); /* 白色虛線 */
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.5s ease;
+    animation: fadeIn 0.5s ease forwards;
+    backdrop-filter: blur(5px);
+}
+
+.data-item:hover {
+    transform: translateY(-5px);
+    background-color: #44763e;
+    border-style: solid; /* 懸停時變為實線 */
+}
+
+.item-icon {
+    flex-shrink: 0;
+    width: 50px; height: 50px;
+    background-color: #ffffff;
+    color: #1b4332;
+    border-radius: 10px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.5rem;
+}
+
+.item-info { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.item-info:hover .item-text,
+.item-info:hover .item-content {
+    color: #fff;
+}
+
+.item-text { font-size: 1.3rem; font-weight: 800; color: #44763e; margin: 0; }
+
+.item-content { font-size: 0.95rem; color: #44763e; line-height: 1.4; margin: 0; }
+
+/* ==========================================================================
+   9. Grid Menu Section (方格矩陣)
+   ========================================================================== */
+.grid-menu-section {
+    padding: 60px 0;
+    background-color: #fcfcfc;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4欄布局 */
+    gap: 0; /* 圖片中方塊是緊貼的，若要間隙可設為 2px */
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid #eee;
+}
+
+.grid-item {
+    position: relative;
+    aspect-ratio: 1 / 1; /* 保持正方形 */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* 圖片方塊 */
+.grid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.grid-photo:hover img {
+    transform: scale(1.1);
+}
+
+/* 直排文字覆蓋 (模擬圖片左上角) */
+.photo-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    color: #1b4332;
+    text-align: left;
+}
+
+.vertical-title {
+    writing-mode: vertical-rl; /* 直排文字 */
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+/* 顏色方塊基礎 */
+.color-tile {
+    color: white;
+    padding: 20px;
+}
+
+.tile-content i {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.tile-content span {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* 具體顏色設定 */
+.dark-green { background-color: #1b4332; }
+.mid-green { background-color: #44763e; }
+.light-green { background-color: #a3b18a; }
+.yellow { background-color: #f9e076; color: #1b4332; }
+.white { background-color: #ffffff; color: #333; }
+
+/* 資訊方塊 (白色) */
+.info-tile {
+    padding: 30px;
+    text-align: left;
+    align-items: flex-start;
+}
+
+.tag {
+    background: #1b4332;
+    color: white;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    border-radius: 4px;
+}
+
+.date { font-size: 0.8rem; color: #999; margin: 10px 0 5px 0; }
+.info-tile h4 { margin: 0 0 15px 0; font-size: 1.1rem; line-height: 1.4; }
+.more-link {
+    text-decoration: none;
+    color: #44763e;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border: 1px solid #44763e;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.more-link:hover {
+    background: #44763e;
+    color: white;
+}
+
+/* 響應式：手機版變 2 欄 */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .vertical-title { font-size: 1.5rem; }
+}
+
+/* ==========================================================================
+   Contact Section Styles
+   ========================================================================== */
+.contact-section {
+    padding: 100px 0;
+    background-color: #ffffff;
+    /* Subtle grid background to match the "About" section */
+    background-image: 
+        linear-gradient(#f9fbf9 1px, transparent 1px),
+        linear-gradient(90deg, #f9fbf9 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.contact-header .section-title {
+    font-size: 2.8rem;
+    color: #1b4332;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.contact-header .section-subtitle {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+/* Contact Info Side */
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateX(10px);
+}
+
+.info-icon {
+    width: 65px;
+    height: 65px;
+    background-color: #fcfcfc;
+    color: #1b4332;
+    border: 1px solid #1b4332;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.info-item:hover .info-icon {
+    background-color: #1b4332;
+    color: #ffffff;
+}
+
+.info-text span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #1b4332;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.info-text p {
+    margin: 4px 0 0;
+    font-size: 1.15rem;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Form Side */
+.contact-form-container {
+    flex: 1.5;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    border: 1px solid #f0f0f0;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #fdfdfd;
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #1b4332;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(27, 67, 50, 0.05);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background-color: #1b4332;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.submit-btn:hover {
+    background-color: #2d5a45;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(27, 67, 50, 0.25);
+}
+
+.submit-btn i {
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover i {
+    transform: translateX(5px) rotate(-15deg);
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    .contact-header .section-title {
+        font-size: 2.2rem;
+    }
+}
+
+/* ==========================================================================
+   7. Animations & Footer (動畫與頁尾)
+   ========================================================================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-item { opacity: 0; transform: translateY(40px); transition: all 0.8s ease-out; }
+.animate-item.visible { opacity: 1; transform: translateY(0); }
+.delay-0 { transition-delay: 0s; }
+.delay-1 { transition-delay: 0.2s; }
+.delay-2 { transition-delay: 0.4s; }
+
+.footer { padding: 40px; background: #f4f4f4; text-align: center; color: #888; }
+
+/* ==========================================================================
+   8. Responsive (響應式設計)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .intro-wrapper { flex-direction: column; }
+    .image-area { width: 100%; }
+    .center-line { left: 20px; }
+    .timeline-row { width: 100%; left: 0; padding-left: 50px; text-align: left; }
+    .row-left, .row-right { padding-left: 60px; padding-right: 0; }
+    .dashed-connector, .center-dot { display: none; }
+    .nav-circle { width: 180px; height: 180px; }
+    .nav-text { font-size: 1.4rem; }
+    .content-wrapper { width: 90%; }
+    .hanging-board-container, .items-list { width: 90vw; }
+}
